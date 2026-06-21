@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TolentinoNews - Aluno coloca tinta na caixa d'água da escola</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background-color: #ffffff;
+        color: #000000;
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.6;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    /* ===== BARRA SUPERIOR ===== */
+    .topbar {
+        background-color: #111111;
+        color: #cccccc;
+        font-size: 12px;
+        padding: 5px 12px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .topbar .esquerda span {
+        margin-right: 14px;
+    }
+
+    /* ===== FAIXA DE ÚLTIMAS NOTÍCIAS ===== */
+    .ticker-wrap {
+        background-color: #c4262e;
+        color: #ffffff;
+        font-size: 13px;
+        display: flex;
+        overflow: hidden;
+        white-space: nowrap;
+        border-bottom: 1px solid #8e1b21;
+    }
+
+    .ticker-label {
+        background-color: #8e1b21;
+        padding: 6px 12px;
+        font-weight: bold;
+        flex-shrink: 0;
+        letter-spacing: 1px;
+    }
+
+    .ticker-track {
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+        padding-left: 100%;
+        animation: rolar 28s linear infinite;
+    }
+
+    .ticker-track span {
+        margin-right: 50px;
+    }
+
+    @keyframes rolar {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-100%); }
+    }
+
+    /* ===== CABEÇALHO ===== */
+    header.masthead {
+        text-align: center;
+        padding: 22px 10px 10px 10px;
+        border-bottom: 4px double #000000;
+    }
+
+    header.masthead h1 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 46px;
+        letter-spacing: 1px;
+        color: #111111;
+    }
+
+    header.masthead .subtitulo {
+        font-size: 12px;
+        color: #555555;
+        margin-top: 4px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .linha-info {
+        max-width: 1000px;
+        margin: 10px auto 0 auto;
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #666666;
+        padding: 6px 10px 0 10px;
+        border-top: 1px solid #dddddd;
+    }
+
+    /* ===== MENU DE SEÇÕES (estilo jornal) ===== */
+    .secoes {
+        background-color: #1c1c1c;
+        text-align: center;
+        padding: 0;
+    }
+
+    .secoes ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .secoes li a {
+        display: block;
+        color: #eeeeee;
+        font-size: 13px;
+        padding: 10px 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-right: 1px solid #333333;
+    }
+
+    .secoes li a:hover {
+        background-color: #333333;
+    }
+
+    /* ===== LAYOUT PRINCIPAL ===== */
+    .conteudo {
+        max-width: 1100px;
+        margin: 25px auto;
+        padding: 0 15px;
+        display: grid;
+        grid-template-columns: 2.3fr 1fr;
+        gap: 30px;
+    }
+
+    .categoria {
+        display: inline-block;
+        background-color: #c4262e;
+        color: #ffffff;
+        font-size: 11px;
+        padding: 3px 10px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: bold;
+    }
+
+    h2.titulo-noticia {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 32px;
+        margin-bottom: 8px;
+        color: #111111;
+        line-height: 1.25;
+    }
+
+    .linha-autor {
+        font-size: 13px;
+        color: #666666;
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #dddddd;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .compartilhar {
+        display: flex;
+        gap: 6px;
+    }
+
+    .compartilhar span {
+        border: 1px solid #cccccc;
+        font-size: 11px;
+        padding: 3px 8px;
+        color: #555555;
+        cursor: default;
+    }
+
+    .imagem-noticia {
+        width: 100%;
+        height: auto;
+        border: 1px solid #cccccc;
+        display: block;
+    }
+
+    .legenda-imagem {
+        font-size: 12px;
+        color: #777777;
+        font-style: italic;
+        margin: 8px 0 22px 0;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #dddddd;
+    }
+
+    .corpo-noticia p {
+        font-size: 16.5px;
+        margin-bottom: 16px;
+        text-align: justify;
+        color: #1a1a1a;
+    }
+
+    .corpo-noticia p:first-of-type::first-letter {
+        font-family: Georgia, serif;
+        font-size: 46px;
+        font-weight: bold;
+        float: left;
+        line-height: 38px;
+        padding-right: 6px;
+        padding-top: 4px;
+        color: #111111;
+    }
+
+    .destaque-citacao {
+        border-left: 4px solid #c4262e;
+        padding: 10px 18px;
+        margin: 22px 0;
+        font-style: italic;
+        font-size: 17px;
+        color: #333333;
+        background-color: #f8f8f8;
+    }
+
+    .tags {
+        margin-top: 25px;
+        padding-top: 15px;
+        border-top: 1px solid #dddddd;
+        font-size: 12px;
+    }
+
+    .tags span {
+        background-color: #eeeeee;
+        color: #444444;
+        padding: 4px 10px;
+        margin-right: 6px;
+        display: inline-block;
+        margin-bottom: 6px;
+    }
+
+    /* ===== SIDEBAR ===== */
+    aside h3.titulo-sidebar {
+        font-family: Georgia, serif;
+        font-size: 16px;
+        border-bottom: 3px solid #111111;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .noticia-lateral {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 16px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    .noticia-lateral img {
+        width: 80px;
+        height: 60px;
+        object-fit: cover;
+        border: 1px solid #cccccc;
+        flex-shrink: 0;
+    }
+
+    .noticia-lateral .texto-lateral {
+        font-size: 13px;
+    }
+
+    .noticia-lateral .texto-lateral .cat-mini {
+        font-size: 10px;
+        color: #c4262e;
+        font-weight: bold;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 3px;
+    }
+
+    .caixa-aviso {
+        background-color: #f2f2f2;
+        border: 1px solid #dddddd;
+        padding: 16px;
+        margin-top: 25px;
+        font-size: 13px;
+        color: #444444;
+    }
+
+    .caixa-aviso h4 {
+        font-size: 13px;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .publi {
+        margin-top: 25px;
+        border: 1px dashed #bbbbbb;
+        text-align: center;
+        padding: 30px 10px;
+        font-size: 11px;
+        color: #999999;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* ===== RODAPÉ ===== */
+    footer {
+        background-color: #1c1c1c;
+        color: #cccccc;
+        text-align: center;
+        padding: 22px 10px;
+        margin-top: 30px;
+        font-size: 13px;
+    }
+
+    footer .nome-rodape {
+        font-family: Georgia, serif;
+        font-size: 18px;
+        color: #ffffff;
+        margin-bottom: 6px;
+    }
+
+    footer .linha-fina {
+        width: 60px;
+        height: 1px;
+        background-color: #555555;
+        margin: 10px auto;
+    }
+
+    .assinatura-final {
+        font-size: 11px;
+        color: #777777;
+        letter-spacing: 1px;
+        margin-top: 12px;
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 800px) {
+        .conteudo {
+            grid-template-columns: 1fr;
+        }
+
+        header.masthead h1 {
+            font-size: 32px;
+        }
+
+        h2.titulo-noticia {
+            font-size: 24px;
+        }
+
+        .corpo-noticia p {
+            font-size: 15.5px;
+        }
+
+        .secoes li a {
+            padding: 8px 10px;
+            font-size: 11px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="esquerda">
+        <span>Viamão, RS</span>
+        <span id="data-topo"></span>
+    </div>
+    <div class="direita">
+        <span>Edição da manhã</span>
+    </div>
+</div>
+
+<div class="ticker-wrap">
+    <div class="ticker-label">ÚLTIMAS</div>
+    <div class="ticker-track">
+        <span>Escola Tolentino Maia apura caso de tinta em caixa d'água</span>
+        <span>Direção suspende uso de água até conclusão de vistoria</span>
+        <span>Comunidade escolar aguarda posicionamento oficial</span>
+        <span>Escola Tolentino Maia apura caso de tinta em caixa d'água</span>
+        <span>Direção suspende uso de água até conclusão de vistoria</span>
+    </div>
+</div>
+
+<header class="masthead">
+    <h1>TolentinoNews</h1>
+    <div class="subtitulo">Informação da nossa comunidade escolar — Viamão/RS</div>
+    <div class="linha-info">
+        <span>Escola Tolentino Maia</span>
+        <span id="data-cabecalho"></span>
+    </div>
+</header>
+
+<nav class="secoes">
+    <ul>
+        <li><a href="#">Capa</a></li>
+        <li><a href="#">Escola</a></li>
+        <li><a href="#">Eventos</a></li>
+        <li><a href="#">Esportes</a></li>
+        <li><a href="#">Avisos</a></li>
+        <li><a href="#">Comunidade</a></li>
+    </ul>
+</nav>
+
+<div class="conteudo">
+
+    <article>
+        <div class="categoria">Escola</div>
+        <h2 class="titulo-noticia">Aluno coloca tinta na caixa d'água da escola</h2>
+
+        <div class="linha-autor">
+            <span>Por Redação TolentinoNews · Publicado em 21 de junho de 2026 às 09:40</span>
+            <div class="compartilhar">
+                <span>Compartilhar</span>
+                <span>Imprimir</span>
+            </div>
+        </div>
+
+        <img class="imagem-noticia" src="https://lucianagenro.com.br/wp-content/uploads/2021/04/escola3.jpg" alt="Fachada da Escola Tolentino Maia">
+        <div class="legenda-imagem">Fachada da Escola Tolentino Maia, em Viamão (RS).</div>
+
+        <div class="corpo-noticia">
+            <p>A direção da Escola Tolentino Maia, em Viamão (RS), informou que está apurando um caso envolvendo a possível contaminação da caixa d'água da instituição com tinta. Segundo relatos preliminares colhidos pela equipe escolar, um aluno identificado apenas como João teria sido o responsável pelo ato, mas a informação ainda não foi confirmada oficialmente.</p>
+
+            <p>De acordo com funcionários que notaram a alteração na cor da água, o problema foi percebido na manhã desta semana, quando torneiras de alguns banheiros e bebedouros apresentaram água com coloração diferente do habitual. A suspeita inicial é de que tinta tenha sido despejada diretamente no reservatório, mas a origem exata e a forma como o material teria sido inserido ainda estão sendo investigadas.</p>
+
+            <div class="destaque-citacao">
+                "O caso está sendo tratado com seriedade e nenhuma medida será anunciada antes da conclusão da apuração interna." — Coordenação pedagógica da Escola Tolentino Maia
+            </div>
+
+            <p>A escola optou por interromper o uso da água proveniente da caixa afetada até que uma vistoria técnica seja concluída. Segundo a direção, equipes de manutenção foram acionadas para avaliar a extensão do problema e verificar se há necessidade de higienização completa do reservatório antes da liberação para uso.</p>
+
+            <p>Em nota, a coordenação pedagógica reforçou que os responsáveis pelo aluno mencionado serão comunicados conforme o andamento das investigações, respeitando os trâmites previstos no regimento interno da instituição. Nenhuma sanção foi aplicada até o momento.</p>
+
+            <p>Até o momento, não há confirmação definitiva sobre a autoria do ato, e a Escola Tolentino Maia reforça que trata a situação como uma suspeita em apuração, evitando precipitar conclusões antes do encerramento do processo investigativo.</p>
+
+            <p>A reportagem do TolentinoNews continuará acompanhando o caso e atualizará a matéria assim que novas informações forem confirmadas pela direção da escola.</p>
+        </div>
+
+        <div class="tags">
+            <span>Escola Tolentino Maia</span>
+            <span>Viamão</span>
+            <span>Caixa d'água</span>
+            <span>Apuração</span>
+        </div>
+    </article>
+
+    <aside>
+        <h3 class="titulo-sidebar">Outras notícias</h3>
+
+        <div class="noticia-lateral">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTIwIj4KICA8cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZWZlZiIvPgogIDxyZWN0IHg9IjAiIHk9IjkwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjZDlkOWQ5Ii8+CiAgPHJlY3QgeD0iMzAiIHk9IjQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZTVkOGM4IiBzdHJva2U9IiM5OTgwNjYiLz4KICA8cmVjdCB4PSI3MCIgeT0iNjUiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyNSIgZmlsbD0iIzhhNmQ0ZSIvPgogIDxwb2x5Z29uIHBvaW50cz0iMjUsNDAgMTM1LDQwIDgwLDE1IiBmaWxsPSIjYjU4YjVkIi8+Cjwvc3ZnPg==" alt="Quadra da escola">
+            <div class="texto-lateral">
+                <span class="cat-mini">Esportes</span>
+                Quadra poliesportiva recebe manutenção antes do torneio interclasses
+            </div>
+        </div>
+
+        <div class="noticia-lateral">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTIwIj4KICA8cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2YzZjBlOCIvPgogIDxyZWN0IHg9IjIwIiB5PSI3MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjY2NjY2NjIi8+CiAgPHJlY3QgeD0iNjUiIHk9IjUwIiB3aWR0aD0iMzAiIGhlaWdodD0iNjAiIGZpbGw9IiNiOWI5YjkiLz4KICA8cmVjdCB4PSIxMTAiIHk9IjYwIiB3aWR0aD0iMzAiIGhlaWdodD0iNTAiIGZpbGw9IiNkOWQ5ZDkiLz4KICA8Y2lyY2xlIGN4PSI4MCIgY3k9IjMwIiByPSIxMiIgZmlsbD0iI2ZmZDk2NiIvPgo8L3N2Zz4=" alt="Reunião de pais e mestres">
+            <div class="texto-lateral">
+                <span class="cat-mini">Comunidade</span>
+                Reunião de pais e mestres define calendário do segundo semestre
+            </div>
+        </div>
+
+        <div class="noticia-lateral">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTIwIj4KICA8cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VhZjJlYSIvPgogIDxyZWN0IHg9IjEwIiB5PSI4MCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzhmYzE5MyIvPgogIDxjaXJjbGUgY3g9IjUwIiBjeT0iNjAiIHI9IjI1IiBmaWxsPSIjNmZhMzc1Ii8+CiAgPGNpcmNsZSBjeD0iMTEwIiBjeT0iNTAiIHI9IjIwIiBmaWxsPSIjN2ZiMzg1Ii8+Cjwvc3ZnPg==" alt="Horta escolar">
+            <div class="texto-lateral">
+                <span class="cat-mini">Escola</span>
+                Projeto de horta escolar é retomado pelos alunos do turno da tarde
+            </div>
+        </div>
+
+        <div class="caixa-aviso">
+            <h4>Aviso da direção</h4>
+            Pais e responsáveis que tiverem informações relacionadas ao caso da caixa d'água podem procurar a secretaria da escola para colaborar com a apuração.
+        </div>
+
+        <div class="publi">Espaço publicitário</div>
+    </aside>
+
+</div>
+
+<footer>
+    <div class="nome-rodape">TolentinoNews</div>
+    <div>Escola Tolentino Maia — Viamão/RS</div>
+    <div class="linha-fina"></div>
+    <div>TolentinoNews &copy; 2026 — Todos os direitos reservados</div>
+    <div class="assinatura-final">by: OhLevix</div>
+</footer>
+
+<script>
+    function formatarData() {
+        const agora = new Date();
+        const opcoes = { day: '2-digit', month: 'long', year: 'numeric' };
+        const texto = agora.toLocaleDateString('pt-BR', opcoes);
+        document.getElementById('data-topo').textContent = texto;
+        document.getElementById('data-cabecalho').textContent = texto;
+    }
+    formatarData();
+</script>
+
+</body>
+</html>
